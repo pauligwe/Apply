@@ -42,6 +42,14 @@ By default, new sign-ups must confirm their email before signing in.
 - To skip that in dev: **Authentication** → **Providers** → **Email** → turn off **Confirm email**.
 - For production you can leave it on and users will get a confirmation link.
 
+## 5b. Restrict to existing users only (no new sign-ups)
+
+If you want only you (or people who already have an account) to use the app:
+
+1. In Supabase: **Authentication** → **Providers** → **Email**.
+2. Turn **off** “Enable email signup” (or “Allow new users to sign up”).
+3. The app login page no longer shows a “Sign up” option; only “Sign in” is available. New accounts cannot be created from the app or via the API.
+
 ## 6. Deploy (Vercel)
 
 In your Vercel project **Settings** → **Environment Variables**, add:
