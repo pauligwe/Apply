@@ -48,9 +48,7 @@ export function Navbar() {
         <span className="text-[var(--color-accent)]">Apply</span>
       </Link>
       <nav className="flex items-center gap-4">
-        <span className="text-sm text-[var(--color-text-secondary)]" title={user?.email ?? ""}>
-          {user?.email ?? "—"}
-        </span>
+        
         <Link
           to="/"
           className="text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text)]"
