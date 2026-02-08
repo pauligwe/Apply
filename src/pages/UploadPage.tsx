@@ -1,4 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+
+function useFolderInputRef() {
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.setAttribute("webkitdirectory", "");
+    el.setAttribute("directory", "");
+    el.setAttribute("multiple", "true");
+  }, []);
+  return ref;
+}
 import { Link } from "react-router-dom";
 import { extractTextFromFile, isAcceptedFile, ACCEPT_UPLOAD } from "../lib/documentParser";
 import { parseDocumentWithAI } from "../lib/groq";
@@ -21,7 +33,7 @@ export function UploadPage() {
   const [processing, setProcessing] = useState(false);
   const [retryState, setRetryState] = useState<{ file: string; attempt: number; nextRetryInSec: number } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const folderInputRef = useRef<HTMLInputElement>(null);
+  const folderInputRef = useFolderInputRef();
   const retryCountdownRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -149,7 +161,6 @@ export function UploadPage() {
         <input
           ref={folderInputRef}
           type="file"
-          {...({ webkitdirectory: "", directory: "", multiple: true } as Record<string, string>)}
           className="hidden"
           onChange={onFolderChange}
         />
