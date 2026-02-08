@@ -33,6 +33,10 @@ export function useFolders() {
       for (const f of fullList) {
         if (!keptIds.has(f.id)) await db.deleteFolder(f.id);
       }
+      if (!list.some((f) => f.name === "General")) {
+        const general = await db.createFolder("General");
+        list = [...list, general];
+      }
       setFolders(list);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to load folders");

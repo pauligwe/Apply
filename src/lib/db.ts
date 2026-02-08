@@ -165,6 +165,17 @@ export async function getFolderById(id: string): Promise<Folder | null> {
   });
 }
 
+export async function getFolderByName(name: string): Promise<Folder | null> {
+  const folders = await getAllFolders();
+  return folders.find((f) => f.name === name) ?? null;
+}
+
+export async function getOrCreateFolderByName(name: string): Promise<Folder> {
+  const existing = await getFolderByName(name);
+  if (existing) return existing;
+  return createFolder(name);
+}
+
 export async function createFolder(name: string): Promise<Folder> {
   const database = await openDB();
   const id = crypto.randomUUID();
@@ -213,6 +224,19 @@ export async function addSourceToFolder(folderId: string, source: Source): Promi
     tx.onerror = () => reject(tx.error);
     tx.oncomplete = () => resolve();
   });
+}
+
+export async function addOrReplaceSourceInFolder(folderId: string, source: Source): Promise<void> {
+  const folder = await getFolderById(folderId);
+  if (!folder) throw new Error("Folder not found");
+  const existing = folder.sources.find((s) => s.name === source.name);
+  if (existing) {
+    existing.entries = source.entries;
+    existing.createdAt = source.createdAt;
+  } else {
+    folder.sources.push(source);
+  }
+  return updateFolder(folder);
 }
 
 export async function updateSourceInFolder(folderId: string, source: Source): Promise<void> {

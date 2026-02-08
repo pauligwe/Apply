@@ -43,5 +43,5 @@ export const DEFAULT_CATEGORIES = [
   "Cover Letters",
   "Personal Statements",
   "Research Papers",
-  "Custom",
+  "General",
 ] as const;
