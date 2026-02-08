@@ -6,7 +6,7 @@ import { useAuth } from "../../contexts/AuthContext";
 export function Navbar() {
   const importInputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
-  const { user, signOut } = useAuth();
+  const { signOut } = useAuth();
 
   const handleExport = useCallback(async () => {
     const json = await exportData();
