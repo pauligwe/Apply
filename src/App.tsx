@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import { Navbar } from "./components/common/Navbar";
 import { FoldersPage } from "./pages/FoldersPage";
 import { FolderDetailPage } from "./pages/FolderDetailPage";
@@ -6,8 +7,9 @@ import { NewSourcePage } from "./pages/NewSourcePage";
 import { GeneratePage } from "./pages/GeneratePage";
 import { UploadPage } from "./pages/UploadPage";
 import { MergeConflictsPage } from "./pages/MergeConflictsPage";
+import { LoginPage } from "./pages/LoginPage";
 
-export default function App() {
+function MainApp() {
   return (
     <BrowserRouter>
       <div className="flex min-h-screen flex-col bg-[var(--color-surface)]">
@@ -23,4 +25,25 @@ export default function App() {
       </div>
     </BrowserRouter>
   );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppGate />
+    </AuthProvider>
+  );
+}
+
+function AppGate() {
+  const { session, loading } = useAuth();
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[var(--color-surface)]">
+        <p className="text-[var(--color-text-secondary)]">Loading…</p>
+      </div>
+    );
+  }
+  if (!session) return <LoginPage />;
+  return <MainApp />;
 }

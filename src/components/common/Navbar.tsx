@@ -1,10 +1,12 @@
 import { useCallback, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { exportData, importData, downloadExport } from "../../lib/exportImport";
+import { useAuth } from "../../contexts/AuthContext";
 
 export function Navbar() {
   const importInputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
+  const { user, signOut } = useAuth();
 
   const handleExport = useCallback(async () => {
     const json = await exportData();
@@ -46,6 +48,9 @@ export function Navbar() {
         <span className="text-[var(--color-accent)]">Apply</span>
       </Link>
       <nav className="flex items-center gap-4">
+        <span className="text-sm text-[var(--color-text-secondary)]" title={user?.email ?? ""}>
+          {user?.email ?? "—"}
+        </span>
         <Link
           to="/"
           className="text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text)]"
@@ -85,6 +90,13 @@ export function Navbar() {
           className="hidden"
           onChange={handleImport}
         />
+        <button
+          type="button"
+          onClick={() => signOut()}
+          className="text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text)]"
+        >
+          Log out
+        </button>
       </nav>
     </header>
   );

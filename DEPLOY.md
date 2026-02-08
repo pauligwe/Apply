@@ -1,12 +1,12 @@
 # Deploy Apply to Vercel (free)
 
-## How your app works (no server DB)
+## How your app works
 
-- **Data**: All folders, sources, and entries live in **IndexedDB** in the user’s browser. Nothing is stored on a server.
-- **No login**: There’s no user accounts or auth. Each visitor uses their own local data.
-- **Groq API**: The only server-side dependency is the Groq API (for AI parsing and generation). Your **API key** is baked into the front-end at build time via `VITE_GROQ_API_KEY`. Keep it secret by not committing `.env`; set it only in Vercel.
+- **Data**: Folders, sources, and entries live in **Supabase Postgres** (global DB). Each user only sees their own data (RLS).
+- **Login**: **Supabase Auth** (email/password). Sign up and sign in on the app.
+- **Groq API**: Used for AI parsing and generation. API key is set via `VITE_GROQ_API_KEY`.
 
-So for hosting you only need: **Vercel + one env var** (Groq key). No database or auth setup.
+You need: **Supabase** (DB + auth) + **Groq** key. See **SUPABASE_SETUP.md** for Supabase setup, then add env vars to Vercel below.
 
 ---
 
@@ -37,7 +37,11 @@ git push -u origin main
 
 ---
 
-## 3. Deploy on Vercel (free)
+## 3. Set up Supabase (DB + login)
+
+Follow **SUPABASE_SETUP.md** to create a Supabase project, run the SQL migration, and get your Project URL and anon key.
+
+## 4. Deploy on Vercel (free)
 
 1. Go to [vercel.com](https://vercel.com) and sign in (GitHub is easiest).
 2. Click **Add New…** → **Project**.
@@ -47,18 +51,19 @@ git push -u origin main
    - **Build Command**: `npm run build` (default).
    - **Output Directory**: `dist` (default).
 5. **Environment variables** (required):
-   - Click **Environment Variables**.
-   - Name: `VITE_GROQ_API_KEY`
-   - Value: paste your Groq API key.
+   - Click **Environment Variables** and add:
+     - `VITE_SUPABASE_URL` = your Supabase Project URL
+     - `VITE_SUPABASE_ANON_KEY` = your Supabase anon public key
+     - `VITE_GROQ_API_KEY` = your Groq API key
    - Environment: **Production** (and **Preview** if you want).
-   - Add/Save.
+   - Add/Save each.
 6. Click **Deploy**.
 
 Vercel will build and deploy. When it’s done you get a URL like `https://your-project.vercel.app`.
 
 ---
 
-## 4. After deploy
+## 5. After deploy
 
 - **DB**: Nothing to do. IndexedDB is per-browser; each visitor gets their own data.
 - **Login**: Not used; no sign-in. If you add auth later, you’d use a separate service (e.g. Auth0 free tier, Clerk, etc.).
@@ -67,7 +72,7 @@ Vercel will build and deploy. When it’s done you get a URL like `https://your-
 
 ---
 
-## 5. Updating the site
+## 6. Updating the site
 
 Push to `main` (or the branch you connected):
 
@@ -84,8 +89,9 @@ Vercel will run a new build and deploy automatically.
 ## Checklist
 
 - [ ] Code pushed to GitHub
+- [ ] Supabase project created, SQL migration run (see SUPABASE_SETUP.md)
 - [ ] Groq API key created
 - [ ] Vercel project created and repo connected
-- [ ] `VITE_GROQ_API_KEY` set in Vercel env vars
+- [ ] `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_GROQ_API_KEY` set in Vercel
 - [ ] Deploy succeeded and site loads
-- [ ] Test: open site, add a folder/source, generate (confirms API key works)
+- [ ] Test: open site → Sign up → add a folder/source, generate (confirms DB + API key)
