@@ -44,7 +44,6 @@ export function Navbar() {
         className="flex items-center gap-2 text-lg font-semibold text-[var(--color-text)] no-underline"
       >
         <span className="text-[var(--color-accent)]">Apply</span>
-        <span className="text-[var(--color-text-secondary)]">Writing Assistant</span>
       </Link>
       <nav className="flex items-center gap-4">
         <Link

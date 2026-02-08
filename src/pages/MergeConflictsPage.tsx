@@ -43,7 +43,7 @@ export function MergeConflictsPage() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col p-6">
-      <div className="mx-auto w-full max-w-4xl">
+      <div className="mx-auto w-full max-w-[1600px] px-2">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="text-xl font-semibold text-[var(--color-text)]">Merge conflicts</h1>
           <button
@@ -85,12 +85,12 @@ export function MergeConflictsPage() {
                   </button>
                 </div>
               </div>
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-3">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <div className="flex min-h-0 flex-col rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
                   <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">
                     Original
                   </h3>
-                  <div className="max-h-64 space-y-2 overflow-y-auto">
+                  <div className="min-h-[50vh] max-h-[70vh] flex-1 space-y-2 overflow-y-auto">
                     {conflict.original.entries.length === 0 ? (
                       <p className="text-sm text-[var(--color-text-secondary)]">No entries</p>
                     ) : (
@@ -103,11 +103,11 @@ export function MergeConflictsPage() {
                     )}
                   </div>
                 </div>
-                <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-3">
+                <div className="flex min-h-0 flex-col rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
                   <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">
                     Imported
                   </h3>
-                  <div className="max-h-64 space-y-2 overflow-y-auto">
+                  <div className="min-h-[50vh] max-h-[70vh] flex-1 space-y-2 overflow-y-auto">
                     {!conflict.imported.entries?.length ? (
                       <p className="text-sm text-[var(--color-text-secondary)]">No entries</p>
                     ) : (
